@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Untuk Tami dari Yohan ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffe6f0 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Dancing Script', 'Courier New', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 6s linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 4px solid #ffe6f0;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px 25px;
+        }
+
+        .greeting {
+            font-size: 24px;
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .letter-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        .letter-text p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffe6f0 0%, #ffe6f0 40%, transparent 60%);
+            padding: 0 5px;
+            font-weight: bold;
+            color: #ff4d6d;
+        }
+
+        .pesek-gift {
+            background: #fff0f3;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 4px solid #ff4d6d;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffcdd9;
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            color: #ff4d6d;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4d6d, #ff758c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+        }
+
+        .btn-secondary:hover {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            max-width: 300px;
+            text-align: center;
+            padding: 30px;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(0.9); }
+            50% { transform: scale(1.05); }
+        }
+
+        .modal-content h3 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #fff0f3;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+        }
+
+        @media (max-width: 550px) {
+            .letter-text { font-size: 14px; }
+            .greeting { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- AUDIO: Lagu dari link kamu -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://files.catbox.moe/1xd722.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="header">
+        <div class="avatar">🐧💕</div>
+        <h1>Untuk Tersayang</h1>
+        <div class="subtitle">Yang punya hidung pesek paling imut di dunia 🌸</div>
+    </div>
+
+    <div class="content">
+        <div class="greeting">✨ Hai Tami, ✨</div>
+        <div class="letter-text">
+            <p>Sejak pertama kali <span class="highlight">melihat hidung pesekmu</span>, aku sadar kalau Tuhan itu真的很公平. 
+            Ada yang dikasih hidung mancung, tapi hati dingin. Kamu? Hidung pesek, tapi <span class="highlight">hatimu sehangat matahari di pagi hari</span> ☀️.</p>
+
+            <p>Setiap kali kamu cemberut, <span class="highlight">hidung pesekmu itu makin menggemaskan</span>. 
+            Sampai-sampai aku rela nungguin chat kamu berjam-jam, rela bangun pagi cuma buat denger suara kamu yang sedikit sengau karena hidung pesekmu itu 🐽💗.</p>
+
+            <div class="pesek-gift">
+                💌 <strong>Fakta Unik:</strong> 💌<br>
+                "Hidung pesekmu itu bukan kekurangan, tapi <strong>keistimewaan</strong> yang gak dimiliki cewek lain. 
+                Buat Yohan, hidung pesekmu adalah alasan kenapa aku jatuh cinta setiap kali melihatmu."
+            </div>
+
+            <p>Kamu tau nggak, Tam? <span class="highlight">Aku suka banget sama senyummu yang manis, apalagi pas kamu lagi ketawa sampai hidungmu mengembang.</span> 
+            Rasanya aku ingin memelukmu erat-erat dan bilang: <strong>"Terima kasih ya, udah mau jadi milikku."</strong> 💕</p>
+
+            <p>Aku janji, meskipun dunia sebesar ini, aku gak akan nyari cewek lain. Soalnya <span class="highlight">di antara ribuan orang, cuma kamu yang punya hidung pesek paling ikonik</span> di mataku. 
+            Mungkin orang bilang "cinta itu buta". Tapi kalau cinta sama kamu, aku rela buta, tuli, bahkan rela hidungku ikut pesek asal bisa terus sama kamu.🤣💖</p>
+
+            <p>Jadi, Tolong jangan pernah berubah ya, Tam. Tetap menjadi <span class="highlight">Tami dengan hidung pesekmu yang lucu</span>, 
+            tetap menjadi alasan kenapa hati Yohan berdebar setiap saat. 💓</p>
+
+            <p>Oh iya, <strong>aku sayang banget sama kamu, lebih dari kamu menyadarinya.</strong> 
+            Dan hari ini, besok, dan selamanya, <span class="highlight">Yohan milik Tami seutuhnya.</span> 🌹</p>
+        </div>
+
+        <div class="signature">
+            💌 Dari seseorang yang jatuh cinta sama pesekmu,<br>
+            <strong>YOHAN 💘</strong>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" id="surpriseBtn">🎁 Klik Kejutan Buat Tami 🎁</button>
+            <button class="btn btn-secondary" id="heartBtn">💖 Kirim Cium Jauh 💖</button>
+        </div>
+    </div>
+    <footer>❤️ Untuk Tami satu-satunya | Hidung Pesek Paling Berharga ❤️</footer>
+</div>
+
+<div id="surpriseModal" class="modal">
+    <div class="modal-content">
+        <h3>🎀 UNTUK TAMI 🎀</h3>
+        <p style="margin: 15px 0;">Yohan bilang:<br>
+        <strong>"Meskipun hidungmu pesek, kamu tetap cewek paling cantik di mataku. Aku sayang kamu, Tami! 💕"</strong></p>
+        <button class="close-modal" onclick="closeModal()">🥰 I Love You Too 🥰</button>
+    </div>
+</div>
+
+<script>
+    // --- MUSIK OTOMATIS (BISA PLAY SETELAH SENTUHAN) ---
+    const audio = document.getElementById('bgMusic');
+    let musikSudahDijalankan = false;
+
+    function mainkanMusik() {
+        if (!musikSudahDijalankan) {
+            audio.play().then(() => {
+                musikSudahDijalankan = true;
+                console.log('Lagu mulai diputar 🎵');
+            }).catch(err => {
+                console.log('Autoplay gagal, butuh sentuhan lagi:', err);
+            });
+        }
+    }
+
+    // Coba mainkan saat halaman siap (kadang work di desktop)
+    document.addEventListener('DOMContentLoaded', () => {
+        mainkanMusik();
+    });
+
+    // PASTI WORK: coba mainkan saat pengguna sentuh/klik di mana saja
+    window.addEventListener('click', function sekali() {
+        mainkanMusik();
+        // Hapus event listener setelah pertama kali klik, biar gak double
+        window.removeEventListener('click', sekali);
+    });
+
+    // --- Floating Hearts ---
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💕', '💗', '💓', '🌸', '🌹', '😘'][Math.floor(Math.random() * 8)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+        heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 800);
+
+    // --- Kejutan Modal ---
+    const modal = document.getElementById('surpriseModal');
+    document.getElementById('surpriseBtn').onclick = () => modal.classList.add('active');
+    window.closeModal = () => modal.classList.remove('active');
+
+    // --- Kirim Cium Jauh ---
+    document.getElementById('heartBtn').onclick = () => {
+        alert('💋 *CIUM JAUH DARI YOHAN UNTUK TAMI* 💋\n\nYohan: "Ini buat kamu yang hidungnya pesek tapi imut!" 😘💕');
+        for(let i = 0; i < 15; i++) setTimeout(() => createHeart(), i * 100);
+    };
+
+    // --- Efek Typing di Judul ---
+    const titleElement = document.querySelector('h1');
+    const originalText = titleElement.innerText;
+    titleElement.innerText = '';
+    let iChar = 0;
+    function typeWriter() {
+        if (iChar < originalText.length) {
+            titleElement.innerText += originalText.charAt(iChar);
+            iChar++;
+            setTimeout(typeWriter, 100);
+        }
+    }
+    setTimeout(typeWriter, 500);
+
+    // --- Klik di mana pun di luar container tetap muncul hati ---
+    document.body.addEventListener('click', (e) => {
+        if(e.target.closest('.container')) return;
+        createHeart();
+        createHeart();
+    });
+
+    // --- Sambutan pertama ---
+    setTimeout(() => {
+        alert('💌 Untuk Tami dari Yohan 💌\n\n"Baca surat ini pelan-pelan ya, soalnya aku buat sambil mikirin kamu terus. I Love You 💕"\n\n🎵 Jangan lupa sentuh layar untuk mulai lagunya! 🎵');
+    }, 800);
+</script>
+</body>
+</html>
